@@ -22,18 +22,37 @@ class GlobalExceptionHandler {
         when (exception) {
             is AbstractApiError -> {
                 when (exception.loglevel) {
-                    LogLevel.WARN -> log.warn(exception.message, exception)
-                    LogLevel.ERROR -> log.error(exception.message, exception)
+                    LogLevel.WARN -> {
+                        log.warn(exception.message, exception)
+                    }
+
+                    LogLevel.ERROR -> {
+                        log.error(exception.message, exception)
+                    }
+
                     LogLevel.OFF -> {
                     }
                 }
 
                 ResponseEntity(ApiError(exception.reason), exception.httpStatus)
             }
-            is JwtTokenInvalidClaimException -> skapResponseEntity(HttpStatus.UNAUTHORIZED)
-            is JwtTokenUnauthorizedException -> skapResponseEntity(HttpStatus.UNAUTHORIZED)
-            is MissingRequestHeaderException -> skapResponseEntity(HttpStatus.BAD_REQUEST)
-            is HttpMediaTypeNotAcceptableException -> skapResponseEntity(HttpStatus.NOT_ACCEPTABLE)
+
+            is JwtTokenInvalidClaimException -> {
+                skapResponseEntity(HttpStatus.UNAUTHORIZED)
+            }
+
+            is JwtTokenUnauthorizedException -> {
+                skapResponseEntity(HttpStatus.UNAUTHORIZED)
+            }
+
+            is MissingRequestHeaderException -> {
+                skapResponseEntity(HttpStatus.BAD_REQUEST)
+            }
+
+            is HttpMediaTypeNotAcceptableException -> {
+                skapResponseEntity(HttpStatus.NOT_ACCEPTABLE)
+            }
+
             else -> {
                 log.error("Internal server error - ${exception.message} - ${request.method}: ${request.requestURI}", exception)
                 skapResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR)
