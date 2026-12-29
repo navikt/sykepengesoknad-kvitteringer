@@ -24,7 +24,7 @@ repositories {
     }
 }
 
-val tokenSupportVersion = "6.0.13"
+val tokenSupportVersion = "7.1.10"
 val logstashLogbackEncoderVersion = "9.0"
 val kotestVersion = "6.3.0"
 val googleCloudVersion = "2.82.0"
